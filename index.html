@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOME SPACE | Luxury Real Estate Marketplace Uzbekistan</title>
+  
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Leaflet Interactive Map CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand" id="logoBtn">
+        <span class="brand-icon"><i data-lucide="building-2"></i></span>
+        <div class="brand-text">
+          <span class="brand-name">HOME SPACE</span>
+          <span class="brand-tagline">UZBEKISTAN LUXURY ESTATES</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#listingsSection" class="nav-link active" data-filter-type="all">All Properties</a>
+        <a href="#listingsSection" class="nav-link" data-filter-type="Villa">Villas</a>
+        <a href="#listingsSection" class="nav-link" data-filter-type="Apartment">Apartments</a>
+        <a href="#listingsSection" class="nav-link" data-filter-type="House">Modern Houses</a>
+        <a href="#listingsSection" class="nav-link" data-filter-type="Office">Offices</a>
+        <a href="#mapSection" class="nav-link">Interactive Map</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-icon-badge" id="openFavoritesBtn" aria-label="Saved Properties">
+          <i data-lucide="heart"></i>
+          <span class="badge" id="favCountBadge">0</span>
+        </button>
+        <button class="btn btn-gold-outline" id="navContactBtn">Private Concierge</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-badge reveal-up">CURATED ARCHITECTURAL PORTFOLIO • 54 EXCLUSIVE LISTINGS</div>
+      <h1 class="hero-title reveal-up delay-1">Discover Extraordinary Living Across Uzbekistan</h1>
+      <p class="hero-subtitle reveal-up delay-2">
+        From panoramic Tashkent penthouses to private Samarkand villas and Class-A diplomatic offices.
+      </p>
+
+      <!-- Main Search & Filter Console -->
+      <div class="search-console reveal-up delay-3">
+        <div class="filter-grid">
+          <div class="filter-group">
+            <label><i data-lucide="map-pin"></i> City / Region</label>
+            <select id="cityFilter">
+              <option value="all">All Cities (Uzbekistan)</option>
+              <option value="Tashkent">Tashkent</option>
+              <option value="Samarkand">Samarkand</option>
+              <option value="Bukhara">Bukhara</option>
+              <option value="Bostanliq (Chimgan)">Bostanliq / Chimgan</option>
+              <option value="Fergana">Fergana</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label><i data-lucide="search"></i> District or Keyword</label>
+            <input type="text" id="locationInput" placeholder="e.g. Mirabad, Tashkent City, Bostanliq..." />
+          </div>
+
+          <div class="filter-group">
+            <label><i data-lucide="home"></i> Property Type</label>
+            <select id="typeFilter">
+              <option value="all">All Types</option>
+              <option value="Villa">Luxury Villa</option>
+              <option value="Apartment">Penthouse & Apartment</option>
+              <option value="House">Modern House</option>
+              <option value="Office">Executive Office</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label><i data-lucide="bed-double"></i> Bedrooms</label>
+            <select id="bedroomFilter">
+              <option value="all">Any Bedrooms</option>
+              <option value="0">Commercial / Studio</option>
+              <option value="1">1+ Bedrooms</option>
+              <option value="2">2+ Bedrooms</option>
+              <option value="3">3+ Bedrooms</option>
+              <option value="4">4+ Bedrooms</option>
+              <option value="5">5+ Bedrooms</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label><i data-lucide="banknote"></i> Max Price (UZS)</label>
+            <select id="priceFilter">
+              <option value="all">Any Budget (UZS)</option>
+              <option value="3000000000">Up to 3,000,000,000 UZS</option>
+              <option value="7000000000">Up to 7,000,000,000 UZS</option>
+              <option value="15000000000">Up to 15,000,000,000 UZS</option>
+              <option value="30000000000">Up to 30,000,000,000 UZS</option>
+              <option value="100000000000">Up to 100,000,000,000 UZS</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="search-actions">
+          <button class="btn btn-ghost" id="resetFiltersBtn">
+            <i data-lucide="rotate-ccw"></i> Reset Filters
+          </button>
+          <button class="btn btn-gold" id="applySearchBtn">
+            <i data-lucide="search"></i> Explore Properties
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Market Metrics Bar -->
+  <section class="metrics-bar">
+    <div class="container metrics-grid">
+      <div class="metric-item">
+        <span class="metric-value" id="totalListingsMetric">54</span>
+        <span class="metric-label">Verified Estates</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-value">1.2T+</span>
+        <span class="metric-label">UZS Portfolio Value</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-value">5</span>
+        <span class="metric-label">Premier Regions</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-value">24/7</span>
+        <span class="metric-label">Private Advisory</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Property Listings Section -->
+  <main class="listings-section" id="listingsSection">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">EXCLUSIVE COLLECTION</span>
+          <h2 class="section-title" id="resultsHeading">Showing All 54 Luxury Properties</h2>
+        </div>
+        
+        <div class="sort-controls">
+          <button class="btn btn-filter-pill active" id="showAllTab">All Estates</button>
+          <button class="btn btn-filter-pill" id="showSavedTab">
+            <i data-lucide="heart"></i> Saved (<span id="savedTabCount">0</span>)
+          </button>
+          <select id="sortSelect" class="sort-select" aria-label="Sort properties">
+            <option value="featured">Featured First</option>
+            <option value="price-asc">Price: Low to High (UZS)</option>
+            <option value="price-desc">Price: High to Low (UZS)</option>
+            <option value="area-desc">Largest Area (m²)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Property Cards Grid -->
+      <div class="properties-grid" id="propertiesGrid"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <i data-lucide="search-x"></i>
+        <h3>No matching properties found</h3>
+        <p>Adjust your city, budget in UZS, or bedroom criteria to explore more residences.</p>
+        <button class="btn btn-gold" id="emptyResetBtn">View All 54 Properties</button>
+      </div>
+
+      <!-- Pagination Controls -->
+      <div class="pagination-bar" id="paginationBar"></div>
+    </div>
+  </main>
+
+  <!-- Interactive Map Explorer Section -->
+  <section class="map-section" id="mapSection">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">GEOGRAPHIC PORTFOLIO</span>
+          <h2 class="section-title">Interactive Estate Map</h2>
+        </div>
+        <div class="map-city-jump">
+          <button class="btn btn-gold-outline btn-sm" data-fly="41.3111,69.2797,12">Tashkent</button>
+          <button class="btn btn-gold-outline btn-sm" data-fly="39.6542,66.9597,13">Samarkand</button>
+          <button class="btn btn-gold-outline btn-sm" data-fly="39.7681,64.4556,13">Bukhara</button>
+          <button class="btn btn-gold-outline btn-sm" data-fly="41.6150,70.0350,11">Chimgan</button>
+          <button class="btn btn-gold-outline btn-sm" data-fly="40.3842,71.7843,13">Fergana</button>
+        </div>
+      </div>
+      <div class="map-wrapper">
+        <div id="luxuryMap"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand">
+          <span class="brand-icon"><i data-lucide="building-2"></i></span>
+          <div class="brand-text">
+            <span class="brand-name">HOME SPACE</span>
+            <span class="brand-tagline">UZBEKISTAN LUXURY ESTATES</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          The premier architectural real estate brokerage across Tashkent, Samarkand, Bukhara, and Chimgan. Every property is verified for title clarity and architectural excellence.
+        </p>
+      </div>
+      <div>
+        <h4>Headquarters</h4>
+        <p>Tashkent City IBC, Block A, Floor 18<br>Mirabad District, Tashkent, Uzbekistan</p>
+        <p class="gold-text">+998 (71) 200-88-99</p>
+      </div>
+      <div>
+        <h4>Advisory Hours</h4>
+        <p>Monday – Saturday: 09:00 – 20:00 (UZT)<br>Private Viewings by Appointment</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 HOME SPACE Real Estate Uzbekistan. All rights reserved.</span>
+      <span>All valuations listed in Uzbek Soums (UZS).</span>
+    </div>
+  </footer>
+
+  <!-- Property Details Modal with Image Carousel & Contact Agent -->
+  <div class="modal-backdrop hidden" id="propertyModal">
+    <div class="modal-dialog">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="modal-scroll-area" id="modalContent">
+        <!-- Dynamically populated by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Favorites Drawer -->
+  <aside class="drawer-backdrop hidden" id="favoritesDrawer">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Saved Portfolio (<span id="drawerFavCount">0</span>)</h3>
+        <button class="modal-close static" id="closeDrawerBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="drawer-body" id="favoritesList"></div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toastNotification"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
